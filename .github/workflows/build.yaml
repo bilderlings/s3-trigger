@@ -1,7 +1,11 @@
 name: s3plugin build
+
 on:
   push:
     branches: [ main ]
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -10,47 +14,46 @@ jobs:
       MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
 
     steps:
-    - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-    - name: Set up JDK
-      uses: actions/setup-java@v3
-      with:
-        java-version: '21'
-        distribution: 'temurin'
-        cache: 'maven'
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
 
-    - name: Cache Maven local repo
-      uses: actions/cache@v3
-      with:
-        path: |
-          ~/.m2/repository
-          ${{ github.workspace }}/.m2/repository
-        key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
-        restore-keys: |
-          ${{ runner.os }}-maven-
+      - name: Cache Maven local repo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository
+            ${{ github.workspace }}/.m2/repository
+          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-maven-
 
-    - name: Build with Maven
-      run: mvn clean install
+      - name: Build with Maven
+        run: mvn clean install
 
-    - name: Upload Artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: hpi-artifact
-        path: target/s3trigger.hpi
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hpi-artifact
+          path: target/s3trigger.hpi
 
-
-    - name: Create Release
-      uses: softprops/action-gh-release@v1
-      with:
-        tag_name: v1.0.4
-        name: Release v1.0.4
-        body: |-
-          Release notes here
-          - Fix security issues 
-            Reference: https://www.jenkins.io/blog/2018/03/15/jep-200-lts/
-        draft: false
-        prerelease: false
-        files: |
-          target/s3trigger.hpi
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.5
+          name: Release v1.0.5
+          body: |-
+            Release notes here
+            - Fix security issues (bump json-smart to 2.6.1)
+              Reference: https://www.jenkins.io/blog/2018/03/15/jep-200-lts/
+          draft: false
+          prerelease: false
+          files: |
+            target/s3trigger.hpi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

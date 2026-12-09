@@ -8,17 +8,17 @@
     <relativePath />
   </parent>
 
-  <groupId>io.jenkins.plugins</groupId>
+  <groupId>com.bilderlings.jenkins.plugins</groupId>
   <artifactId>s3trigger</artifactId>
-  <version>1.6</version>
+  <version>1.0.5</version>
   <packaging>hpi</packaging>
   <name>S3 Trigger Plugin</name>
-  <description>Description of your plugin</description>
+  <description>Triggers Jenkins builds on S3 object events</description>
   <url>https://github.com/bilderlings/s3-trigger</url>
 
   <properties>
-    <jenkins.version>2.518</jenkins.version> <!-- Target Jenkins core version -->
-    <java.level>17</java.level> <!-- Set to 11 or 17 depending on Jenkins core -->
+    <jenkins.version>2.518</jenkins.version>
+    <java.level>17</java.level>
     <plugin.firstClassLoader>true</plugin.firstClassLoader>
   </properties>
 
@@ -70,4 +70,3 @@
     </pluginRepository>
   </pluginRepositories>
 </project>
-
